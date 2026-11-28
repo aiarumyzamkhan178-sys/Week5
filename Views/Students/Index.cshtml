@@ -1,0 +1,5 @@
+@model IEnumerable<Student>
+<h1>Список студентов</h1><p>Роль: @(User.IsInRole("Admin") ? "Admin" : "Student")</p>
+<table><thead><tr><th>Имя</th><th>Фамилия</th>@if(User.IsInRole("Admin")){<th>Действие</th>}</tr></thead><tbody>
+@foreach(var student in Model){<tr><td>@student.FirstName</td><td>@student.LastName</td>@if(User.IsInRole("Admin")){<td><form asp-action="Delete" asp-route-id="@student.Id" method="post"><button>Удалить</button></form></td>}</tr>}
+</tbody></table>
